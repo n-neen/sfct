@@ -1,0 +1,7 @@
+uncompressed size: 2048 bytes
+
+                    lz4     sal     upkr
+full noise:         2067    2054    2068
+vertical bands:     2055    1431    1310
+horizontal bands:   2055    1428    1107
+both:                       1229    1075

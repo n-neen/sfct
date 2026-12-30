@@ -1,3 +1,7 @@
+text/low res one bit art adventure game in 64k on super nintendo
+
+
+
 controls:
 
 dpad: move cursor

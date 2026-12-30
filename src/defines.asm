@@ -67,6 +67,8 @@
 !cursor_starting_x          =       $005c
 !cursor_starting_y          =       $000e
 
+!cursor_choice_x_pos        =       $0007
+
 ;================================ player
 ;leftovers from robot past
 
@@ -112,7 +114,7 @@
 
 !msg_default_start_line     = $0000
 
-!bg2_default_yscroll        = $0068
+!bg2_default_yscroll        = $0067
 
 ;================================ hud
 !hud_end                    = $ff

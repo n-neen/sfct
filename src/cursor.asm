@@ -142,7 +142,7 @@ cursor:
         lda.l cursor_choice_y_list,x
         
         tay
-        ldx #$0008
+        ldx #!cursor_choice_x_pos
         lda #$0000
         jsr draw_sprite
         

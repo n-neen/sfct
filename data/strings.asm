@@ -122,21 +122,22 @@ str: {
         
         ;choice box
         
-        db "  climb the tree"
+        db " *climb the tree"
         db !msg_newline
         db !msg_newline
-        db "  refuse"
+        db " *refuse"
         db !msg_newline
         db !msg_newline
-        db "  press for more information"
+        db " *press for more information"
         db !msg_choice, $02 ;zero indexed, number of results
         ;list of possible result locations to jump to
         dw ..climb, ..dont, ..press
         
         ..press:
-        db "frumping at you", !msg_newline
-        db "some kind of taunt", !msg_newline
-        db "maybe a poem", !msg_newline
+        db "'you should go ask the puddle", !msg_newline
+        db "of blood on the floor in the", !msg_newline
+        db "first room of the castle',", !msg_newline
+        db "she says, taunting you.", !msg_newline
         db !msg_jump : dw ..end
         
         ..climb:
@@ -162,7 +163,7 @@ str: {
     
     .ooze:
         db "there is a disgusting red ooze", !msg_newline
-        db " in this room. the floor of", !msg_newline
+        db "in this room. the floor of", !msg_newline
         db "this forechamber is made of da", !msg_newline
         db "-rk planks of unknown wood.   ", !msg_newline
         db "the oozing substance is likely", !msg_newline
@@ -313,18 +314,18 @@ str: {
         
         ;choice box
         
-        db "  the door was open and you"
+        db " *the door was open and you"
         db !msg_newline
-        db "    need help"
+        db "  need help"
         db !msg_newline
-        db "  the sisters sent you in here"
+        db " *the sisters sent you in here"
         db !msg_newline
         db !msg_newline
-        db "  insist that you don't know"
+        db " *insist that you don't know"
         db !msg_newline
-        db "    and ask for mercy"
+        db "  and ask for mercy"
         db !msg_newline
-        db "  lie"
+        db " *lie"
         db !msg_choice, $03 ;zero indexed, number of results
         ;list of possible result locations to jump to
         dw ..result0, ..result1, ..result2, ..result3

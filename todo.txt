@@ -1,10 +1,23 @@
 strings
+x   done
     
 scenedef rewrite for this engine
+x   done
     
 bytecode interpreter?
-    is that too much of a problem for the size?
+x   kinda done
+    ended up being necessary and useful
+    and i guess it's "done" but we won't know that
+    until the program is finished
     
 switch from lz4 to salvador compression format
     200 bytes saved in test file
     need to adapt the decompression routine to asar
+    
+layer 2 stray tile on left of first character
+    definitely looked at why this is happening and got nowhere
+    look at it more ok
+    
+unused graphics sheets:
+    agony
+    mountains

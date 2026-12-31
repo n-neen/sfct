@@ -19,7 +19,7 @@ gameplay: {
                                         ;so a lot of the game's logic happens here
     
     jsr show_exits                      ;draw sprites based on entries in scenedef
-    jsr show_speech_toggle
+    ;jsr show_speech_toggle
     
     jsl oam_cleanbuffer
     
@@ -48,22 +48,22 @@ check_global_buttons: {
     ;select for filling text box
     
     ;held buttons
-    lda w_controller
-    bit #!controller_r
-    beq +
-    {
-        pha
-        
-        lda w_nmicounter
-        bit #$001f
-        bne .nope
-        lda w_scene_speech_possible
-        eor #$0001
-        sta w_scene_speech_possible
-        .nope
-        pla
-    }
-    +
+   ;lda w_controller
+   ;bit #!controller_r
+   ;beq +
+   ;{
+   ;    pha
+   ;    
+   ;    lda w_nmicounter
+   ;    bit #$001f
+   ;    bne .nope
+   ;    lda w_scene_speech_possible
+   ;    eor #$0001
+   ;    sta w_scene_speech_possible
+   ;    .nope
+   ;    pla
+   ;}
+   ;+
     
     
     ;ONLY NEW BUTTONS

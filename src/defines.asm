@@ -55,10 +55,10 @@
 
 !cursor_index_playfield     =       $0000
 !cursor_index_look          =       $0001
-!cursor_index_open          =       $0002
-!cursor_index_close         =       $0003
+!cursor_index_move          =       $0002
+!cursor_index_open          =       $0003
 !cursor_index_take          =       $0004
-!cursor_index_leave         =       $0005
+!cursor_index_give          =       $0005
 !cursor_index_speak         =       $0006
 
 !cursor_max_index           =       $0007
@@ -68,6 +68,8 @@
 !cursor_starting_y          =       $000e
 
 !cursor_choice_x_pos        =       $0007
+
+!exit_object_radius         =       $0010
 
 ;================================ player
 ;leftovers from robot past

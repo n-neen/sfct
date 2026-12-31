@@ -3,14 +3,14 @@ str: {
         db !msg_end
         
     .controls:
-        db "A - queue action", !msg_newline
-        db "    carry out action", !msg_newline
-        db "    interact with $", !msg_newline
-        db "B - deselct action", !msg_newline
-        db "X - see description of scene", !msg_newline
-        db "Y - see this message", !msg_newline
-        db "R - toggle speech boolean", !msg_newline
-        db "L - see about box", !msg_newline
+        db "A  - queue action", !msg_newline
+        db "     carry out action", !msg_newline
+        db "     interact with $", !msg_newline
+        db "B  - deselct action", !msg_newline
+        db "X  - see scene description", !msg_newline
+        db "Y  - see this message", !msg_newline
+        db "L  - see about box", !msg_newline
+        db "Dp - move cursor", !msg_newline
         db !msg_end
     
     .about:
@@ -393,8 +393,8 @@ str: {
         db "close something", !msg_end
     .take:
         db "took an object", !msg_end
-    .leave:
-        db "left an object", !msg_end
+    .give:
+        db "gave something", !msg_end
     .move:
         db "move to next room", !msg_end
     

@@ -264,22 +264,22 @@ cursor:
         
         lda p_0                 ;object x - x radius = left bound
         sec
-        sbc #$0008
+        sbc #!exit_object_radius
         sta p_4
         
         lda p_0                 ;object x + obj x size = right bound
         clc
-        adc #$0008
+        adc #!exit_object_radius
         sta p_6
         
         lda p_2                 ;object y + obj y size = bottom bound
         clc
-        adc #$0008
+        adc #!exit_object_radius
         sta p_8
         
         lda p_2                 ;object y - obj y size = top bound
         sec
-        sbc #$0008
+        sbc #!exit_object_radius
         sta p_a
         
         ;do checks
@@ -338,19 +338,19 @@ cursor:
     .actions:
         dw cursor_action_playfield   ;0: playfield
         dw cursor_action_look        ;1: look
-        dw cursor_action_open        ;2: open
-        dw cursor_action_close       ;3: close
+        dw cursor_action_move        ;2: move (same as with no action queued: default action)
+        dw cursor_action_open        ;3: open
         dw cursor_action_take        ;4: take
-        dw cursor_action_leave       ;5: leave  
+        dw cursor_action_give        ;5: give  
         dw cursor_action_speak       ;6: speak  
     
     .states:
         dw cursor_move_playfield        ;0: playfield
         dw cursor_move_menu             ;1: look
-        dw cursor_move_menu             ;2: open
-        dw cursor_move_menu             ;3: close
+        dw cursor_move_menu             ;2: move
+        dw cursor_move_menu             ;3: open
         dw cursor_move_menu             ;4: take
-        dw cursor_move_menu             ;5: leave  
+        dw cursor_move_menu             ;5: give  
         dw cursor_move_menu             ;6: speak  
     
     ;==================================== cursor action routines ===================================
@@ -380,14 +380,16 @@ cursor:
         bra cursor_action_common
     }
     
-    .action_open: {
-        ldx #str_open
+    .action_move: {
+        ;ldx #str_open
         
-        bra cursor_action_common
+        ;anything else that can go here?
+        
+        bra cursor_action_playfield
     }
     
-    .action_close: {
-        ldx #str_close
+    .action_open: {
+        ldx #str_open
         
         bra cursor_action_common
     }
@@ -398,8 +400,8 @@ cursor:
         bra cursor_action_common
     }
     
-    .action_leave: {
-        ldx #str_leave
+    .action_give: {
+        ldx #str_give
         
         bra cursor_action_common
     }
@@ -593,7 +595,7 @@ cursor:
     .positions: {
         ;!cursor_index_playfield     =       $0000
         ;!cursor_index_look          =       $0001
-        ;!cursor_index_open          =       $0002
+        ;!cursor_index_move          =       $0002
         ;!cursor_index_close         =       $0003
         ;!cursor_index_take          =       $0004
         ;!cursor_index_leave         =       $0005
@@ -602,10 +604,10 @@ cursor:
                    ;xx,  yy
         ..0:    db $40, $40     ;on playfield, default position right after moving from menu to playfield
         ..1:    db 149, 24      ;look
-        ..2:    db 149, 40      ;open
-        ..3:    db 149, 56      ;close
+        ..2:    db 149, 40      ;move
+        ..3:    db 149, 56      ;open
         ..4:    db 149, 72      ;take
-        ..5:    db 149, 88      ;leave
+        ..5:    db 149, 88      ;give
         ..6:    db 149, 104     ;speak
         ..7:    db 149, 104     ;gone off bottom of list, only happens for one frame :]
         
@@ -616,10 +618,10 @@ cursor:
                    ;xx,  yy
         ..0:    db $e0, $e0     ;on playfield, default position right after moving from menu to playfield
         ..1:    db 208, 25      ;look
-        ..2:    db 208, 41      ;open
-        ..3:    db 208, 57      ;close
+        ..2:    db 208, 41      ;move
+        ..3:    db 208, 57      ;open
         ..4:    db 208, 73      ;take
-        ..5:    db 208, 89      ;leave
+        ..5:    db 208, 89      ;give
         ..6:    db 208, 105     ;speak
         ..7:    db 208, 104     ;gone off bottom of list, only happens for one frame :]
     }

@@ -4,7 +4,8 @@ str: {
         
     .controls:
         db "A - queue action", !msg_newline
-        db "    or carry out action", !msg_newline
+        db "    carry out action", !msg_newline
+        db "    interact with $", !msg_newline
         db "B - deselct action", !msg_newline
         db "X - see description of scene", !msg_newline
         db "Y - see this message", !msg_newline

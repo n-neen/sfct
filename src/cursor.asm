@@ -556,13 +556,17 @@ cursor:
         bmi ..placeonplayfield
         
         cmp #!cursor_max_index
-        bpl ..placeonplayfield
+        bpl ..stop
         
         bra +
         
         ..placeonplayfield:
         stz w_cursor_state
         rts
+        
+        ..stop:
+        lda #!cursor_max_index-1
+        sta w_cursor_state
         
         ;if not, pick cursor positions based on index
         

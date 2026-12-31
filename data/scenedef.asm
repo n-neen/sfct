@@ -62,8 +62,8 @@ scenedef: {
         dw str_treewitchspeak
         
         ..exits: {
-            db $00
-            ;...0: dw scenedef_castle    : db $10, $40
+            db $01
+            ...0: dw scenedef_tree      : db $40, $78
             ;...1: dw scenedef_sisters   : db $7a, $40
         }
         

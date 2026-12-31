@@ -26,6 +26,18 @@ data: {
         
     .jumpscare:
         ..gfx: incbin "./data/gfx/jumpscare.gfx.lz4"
+        
+    ;scene not created yet:
+        
+    .mountains:
+        ..gfx: incbin "./data/gfx/mountains.gfx.lz4"
+
+    .agony:
+        ..gfx: incbin "./data/gfx/agony.gfx.lz4"
+        
+        
+        
+    ;
 
     .fairy:     ;could probably cut this down a little
         ..pal:

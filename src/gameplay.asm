@@ -4,14 +4,14 @@ gameplay: {
     phk
     plb
     
+    stz w_oam_index
+    
     ;set up irq
     lda.w #!irq_command_start_text_box
     sta w_irq_command
     jsr irq_settarget
     jsr irq_enable
     cli
-    
-    stz w_oam_index
     
     jsr check_global_buttons
     
@@ -21,9 +21,35 @@ gameplay: {
     jsr show_exits                      ;draw sprites based on entries in scenedef
     ;jsr show_speech_toggle
     
+    ;jsr show_descript
+    
     jsl oam_cleanbuffer
     
     rtl
+}
+
+show_descript: {
+    ;maybe don't want to repeatedly show the long-winded
+    ;descriptos of the scenes as the player will get impatient
+    ;if they have already read one multiple times
+    ;we should probably have an even system for marking
+    ;the room as having been in once before
+    ;and then we can display the message on only the first
+    ;time the player has been in the room
+    
+    lda w_scene_show_descript
+    bne +
+    {
+        ldx w_scene_descript
+        ldy #!msg_default_start_line
+        jsr msg_display
+        
+        lda #$0001
+        sta w_scene_show_descript
+    }
+    +
+    
+    rts
 }
 
 show_speech_toggle: {
@@ -64,6 +90,18 @@ check_global_buttons: {
    ;    pla
    ;}
    ;+
+   
+    ;lda w_controller
+    ;bit #!controller_r
+    ;beq +
+    ;{
+    ;    pha
+    ;    
+    ;    jsr inv_add
+    ;    
+    ;    pla
+    ;}
+    ;+
     
     
     ;ONLY NEW BUTTONS

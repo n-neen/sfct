@@ -232,6 +232,12 @@ msg: {
         ;this is way easier than state machines in state machines
         ;can only really do this in a game like this
         
+        ;there's a bug where oam index doesn't actually get cleared somehow
+        ;even though it gets reset at ..loop
+        ;but every box in a scrolling text adds anotehr arrow sprite
+        ;in bottom right
+        ;probably fix that someday
+        
         phy
         
         ldx #$0010

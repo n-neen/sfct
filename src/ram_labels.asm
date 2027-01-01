@@ -119,6 +119,7 @@ w: {
         ..descript          : skip 2        ;overall description of scene
         ..speech            : skip 2        ;string for use when speaking to something
         ..speech_possible   : skip 2        ;zero/nonzero bool; whether the above can be displayed
+        ..show_descript     : skip 2
     }
     
     .cursor: {
@@ -146,6 +147,17 @@ w: {
         ..str_base_backup   : skip 2        ;from p_0 : both from lda [p_0],y
         ..index             : skip 2        ;which choice is selected now
     }
+    
+    
+    .inv_buffer:             : skip 16      ;text char string
+    .inv_index:              : skip 2       ;use for vram address LUT in vram routine
+    .inv_uploadflag:         : skip 2       ;use for vram address LUT in vram routine
+    
+    .inv_ptrs:
+    .inv_item0_ptr           : skip 2
+    .inv_item1_ptr           : skip 2
+    
+    .inv_flags               : skip 8       ;idk lol
     
     
     .obj: {

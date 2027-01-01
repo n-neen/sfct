@@ -14,10 +14,16 @@ switch from lz4 to salvador compression format
     200 bytes saved in test file
     need to adapt the decompression routine to asar
     
-layer 2 stray tile on left of first character
+BUG: layer 2 stray tile on left of first character
     definitely looked at why this is happening and got nowhere
     look at it more ok
     
 unused graphics sheets:
     agony
     mountains
+    
+make help menu appear when game is first started?
+
+BUG in msg_waitforscroll
+    every box we scroll adds another sprite
+    because w_oam_index never gets reset or cleared between

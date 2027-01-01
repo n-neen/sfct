@@ -37,6 +37,7 @@ org $80c000                             ;main system section
     incsrc "./src/gameplay.asm"
     incsrc "./src/cursor.asm"
     incsrc "./src/messagebox.asm"
+    incsrc "./src/inventory.asm"
 print "end: ", pc, " code section"
 
         

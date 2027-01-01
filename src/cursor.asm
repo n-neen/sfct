@@ -136,6 +136,8 @@ cursor:
             +
         }
         
+        ;..skipframe:
+        
         lda.l w_choice_index
         asl
         tax
@@ -363,7 +365,7 @@ cursor:
         
         jsr cursor_check_for_exit_collision
         bcc +
-        ldx #str_move
+        ldx #str_move                ;string script to display before moving
         bra cursor_action_common
         +
         rts
@@ -374,7 +376,6 @@ cursor:
     .action_look: {
         ;we get here when "look" is used on a place in the scene
         ;where an exit object does not exist
-        
         ldx w_scene_descript
         
         bra cursor_action_common
@@ -395,6 +396,10 @@ cursor:
     }
     
     .action_take: {
+        ldy #$0000
+        ldx #inv_viscera
+        jsr inv_add
+        
         ldx #str_take
         
         bra cursor_action_common

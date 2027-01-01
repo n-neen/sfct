@@ -133,11 +133,7 @@ load_scene: {
     lda.l (bank(scenedef)<<16)+9,x
     sta w_scene_speech
     
-    lda #$0001
-    sta w_scene_speech_possible
-    
-    lda #!bg2_default_yscroll
-    sta w_bg2yscroll
+    jsr init_gameplay_vars
     
     jsr waitfornmi
     jsr disablenmi
@@ -148,6 +144,22 @@ load_scene: {
     jsr enablenmi
     jsr waitfornmi
     jsr screenon
+    
+    rts
+}
+
+
+init_gameplay_vars: {
+    lda #$0001
+    sta w_scene_speech_possible
+    
+    lda #!bg2_default_yscroll
+    sta w_bg2yscroll
+    
+    stz w_scene_show_descript
+    
+    lda #$0001
+    sta w_scene_speech_possible
     
     rts
 }
@@ -212,10 +224,8 @@ setup: {
     sta w_scene_speech
     
     txa
-    jsr load_scene_graphics             ;load gfx
-    
-    stz w_scene_speech_possible
-    
+    jsr load_scene_graphics
+    jsr init_gameplay_vars
     jsl oam_cleanbuffer
     
     lda #!state_gameplay

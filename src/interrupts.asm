@@ -179,7 +179,12 @@ nmi: {
     jsr colorbufferupload
     jsr nmippuregisters
     jsl oam_uploadbuffer
-    ;jsl hdma_nmihandler
+    
+    lda w_inv_uploadflag
+    beq +
+    jsr inv_display
+    stz w_inv_uploadflag
+    +
     
     lda w_msg_uploadflag
     beq +

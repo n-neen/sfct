@@ -3,14 +3,14 @@ str: {
         db !msg_end
         
     .controls:
-        db "A  - queue action", !msg_newline
-        db "     carry out action", !msg_newline
-        db "     interact with $", !msg_newline
-        db "B  - deselct action", !msg_newline
-        db "X  - see scene description", !msg_newline
-        db "Y  - see this message", !msg_newline
-        db "L  - see about box", !msg_newline
-        db "Dp - move cursor", !msg_newline
+        db "A ---- queue action", !msg_newline
+        db "       carry out action", !msg_newline
+        db "       interact with $", !msg_newline
+        db "B ---- deselct action", !msg_newline
+        db "X ---- see scene description", !msg_newline
+        db "Y ---- see this message", !msg_newline
+        db "L ---- see about box", !msg_newline
+        db "Dpad - move cursor", !msg_newline
         db !msg_end
     
     .about:
@@ -135,32 +135,33 @@ str: {
         dw ..climb, ..dont, ..press
         
         ..press:
-        db "'you should go ask the puddle", !msg_newline
-        db "of blood on the floor in the", !msg_newline
-        db "first room of the castle',", !msg_newline
-        db "she says, taunting you.", !msg_newline
-        db !msg_jump : dw ..end
+            db "'you should go ask the puddle", !msg_newline
+            db "of blood on the floor in the", !msg_newline
+            db "first room of the castle',", !msg_newline
+            db "she says, taunting you.", !msg_newline
+            db "'tell her Eldra sent you.'", !msg_newline
+            db !msg_jump : dw ..end
         
         ..climb:
-        db "text for climbing tree.", !msg_newline
-        db "probably a lot of text,", !msg_newline
-        db "really go nuts here", !msg_newline
-        ;db !msg_waitforscroll
-        db !msg_waitforbutton
-        db !msg_clear_cursor_action
-        db !msg_reset_scrolls
-        ;db !msg_jump : dw ..end
-        db !msg_changescene : dw scenedef_island
+            db "text for climbing tree.", !msg_newline
+            db "probably a lot of text,", !msg_newline
+            db "really go nuts here", !msg_newline
+            ;db !msg_waitforscroll
+            db !msg_waitforbutton
+            db !msg_clear_cursor_action
+            db !msg_reset_scrolls
+            ;db !msg_jump : dw ..end
+            db !msg_changescene : dw scenedef_island
         
         ..dont:
-        db "text for not climbing tree"
-        ;db !msg_jump : dw ..end
+            db "text for not climbing tree"
+            ;db !msg_jump : dw ..end
         
         ..end:
-        db !msg_waitforbutton
-        db !msg_clear_cursor_action
-        db !msg_reset_scrolls
-        db !msg_end
+            db !msg_waitforbutton
+            db !msg_clear_cursor_action
+            db !msg_reset_scrolls
+            db !msg_end
     
     .ooze:
         db "there is a disgusting red ooze", !msg_newline
@@ -221,7 +222,7 @@ str: {
         db "you ask the elm-witches about", !msg_newline
         db "the tree that's nearby. the", !msg_newline
         db "left witch answers:", !msg_newline
-        db "'don't go near the tree :]'", !msg_newline
+        db "'don't talk to the tree :]'", !msg_newline
         db "the right witch answers you", !msg_newline
         db "by reciting a poem", !msg_newline
         db !msg_waitforscroll
@@ -315,50 +316,85 @@ str: {
         
         ;choice box
         
-        db " *the door was open and you"
-        db !msg_newline
-        db "  need help"
-        db !msg_newline
-        db " *the sisters sent you in here"
+        db " *an elm-eitch sent you here"   ;0
         db !msg_newline
         db !msg_newline
-        db " *insist that you don't know"
+        db " *insist that you don't know"   ;1
         db !msg_newline
-        db "  and ask for mercy"
+        db "  and ask for mercy"            ;2
         db !msg_newline
         db " *lie"
-        db !msg_choice, $03 ;zero indexed, number of results
+        db !msg_choice, $02 ;zero indexed, number of results
         ;list of possible result locations to jump to
-        dw ..result0, ..result1, ..result2, ..result3
+        dw ..result_witch, ..result_insist, ..result_lie
+        
+        db "'i have simply chosen the form", !msg_newline
+        db "most pleasing to you', she", !msg_newline
+        db "says, a smirk starting to grow", !msg_newline
+        db "a bit more with every word", !msg_newline
         
         ;result area
-        ..result0:
-        db "result 0"
-        db !msg_jump : dw ..end
+        ..result_witch:
+            db "'elm-witch? which one?', she", !msg_newline
+            db "says, narrowing her gaze at", !msg_newline
+            db "your eyes.", !msg_newline
+            db !msg_waitforscroll
+            
+            db " *Adria"        ;0
+            db !msg_newline
+            db !msg_newline
+            db " *Eldra"        ;1
+            db !msg_newline
+            db !msg_newline
+            db " *Myrna"        ;2
+            db !msg_newline
+            db !msg_newline
+            db " *Cyra"         ;3
+            db !msg_choice, $03 ;zero indexed, number of results
+            ;list of possible result locations to jump to
+            dw ..result_adria, ..result_eldra, ..result_myrna, ..result_cyra
         
-        ..result1:
-        db "result 1"
-        db !msg_jump : dw ..end
+        ..result_adria:
+            db "result_adria", !msg_newline
+            db !msg_jump : dw ..end
+        ..result_eldra:
+            db "result_eldra", !msg_newline
+            db !msg_jump : dw ..end
+        ..result_myrna:
+            db "result_myrna", !msg_newline
+            db !msg_jump : dw ..end
+        ..result_cyra:
+            db "result_cyra", !msg_newline
+            db !msg_jump : dw ..end
         
-        ..result2:
-        db "result 2"
-        db !msg_jump : dw ..end
+        ..result_insist:
+            db "'hmmmmmmm'", !msg_newline
+            dw "", !msg_newline
+            dw "", !msg_newline
+            db !msg_jump : dw ..end
         
-        ..result3:
-        db !msg_waitforbutton
-        db !msg_clear_cursor_action
-        db !msg_reset_scrolls
-        db !msg_changescene : dw scenedef_jumpscare
+        ..result_lie:
+            db !msg_waitforbutton
+            db !msg_clear_cursor_action
+            db !msg_reset_scrolls
+            db !msg_changescene : dw scenedef_jumpscare
         
-    ..end:
-        db !msg_waitforbutton
-        db !msg_clear_cursor_action
-        db !msg_reset_scrolls
-        db !msg_end
+        ..end:
+            db !msg_waitforbutton
+            db !msg_clear_cursor_action
+            db !msg_reset_scrolls
+            db !msg_end
         
     
     .elated:
-        db "a large blood elemental woman", !msg_newline
+        db "a large woman!", !msg_newline
+        db "this is a BLOOD ELEMENTAL, a", !msg_newline
+        db "rare sight indeed, and a terri-", !msg_newline
+        db "fying one. when she is fully", !msg_newline
+        db "formed, she can hardly stand", !msg_newline
+        db "in this forechamber, having", !msg_newline
+        db "to stand at a slant to avoid", !msg_newline
+        db "hitting her head.", !msg_newline
         db !msg_end
         
         ;lopped off
@@ -396,6 +432,6 @@ str: {
     .give:
         db "gave something", !msg_end
     .move:
-        db "move to next room", !msg_end
+        db "moved to a new area", !msg_end
     
 }

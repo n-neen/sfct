@@ -120,6 +120,7 @@ w: {
         ..speech            : skip 2        ;string for use when speaking to something
         ..speech_possible   : skip 2        ;zero/nonzero bool; whether the above can be displayed
         ..show_descript     : skip 2
+        ..index             : skip 2
     }
     
     .cursor: {
@@ -160,31 +161,6 @@ w: {
     .inv_flags               : skip 8       ;idk lol
     
     
-    .obj: {
-        print "obj start: ", pc
-        ..id                :   skip 2*!obj_count+2
-        ..xsize             :   skip 2*!obj_count+2
-        ..ysize             :   skip 2*!obj_count+2
-        ..init              :   skip 2*!obj_count+2
-        ..main              :   skip 2*!obj_count+2
-        ..touch             :   skip 2*!obj_count+2
-        ..tile              :   skip 2*!obj_count+2
-        ..draw              :   skip 2*!obj_count+2
-        ..collisionmap      :   skip 2*!obj_count+2
-        
-        ..x                 :   skip 2*!obj_count+2
-        ..y                 :   skip 2*!obj_count+2
-        ..var1              :   skip 2*!obj_count+2
-        ..var2              :   skip 2*!obj_count+2
-        ..var3              :   skip 2*!obj_count+2
-        
-        ..screenupdates     :   skip 2  ;the first four bits control screen updates in vblank
-        ..drawindex         :   skip 2  ;
-        ..index             :   skip 2  ;
-        ..tileindex         :   skip 2  ;
-        print "obj end:   ", pc
-    }
-    
     .oam: {
         print "oam buffer: ", pc
         ..index         : skip 2
@@ -193,23 +169,8 @@ w: {
         ..hi_bytebuffer : skip 128      ;use these bytes to construct the real table
         ;if oam overflows it will clobber the next thing
     }
-    
-    .hdma: {                           ;w_hdma
-        ;object independent
-        ..channels  : skip 2
-        ..enable    : skip 2
-
-        ;object arrays
-        !k_hdma_objects_count   =   $0007
-        ..id        :   skip 2*!k_hdma_objects_count+2
-        ..init      :   skip 2*!k_hdma_objects_count+2
-        ..routine   :   skip 2*!k_hdma_objects_count+2
-        ..timer     :   skip 2*!k_hdma_objects_count+2
-        ..table     :   skip 2*!k_hdma_objects_count+2
-        ..params    :   skip 2*!k_hdma_objects_count+2  ;for $4300 and $4301 write at once
-        ..var       :   skip 2*!k_hdma_objects_count+2
-        ..bank      :   skip 2*!k_hdma_objects_count+2  ;low byte = direct bank, high byte = indirect bank
-    }
+   
+   .scene_event_array:  : skip 64
     
     .msg: {
         ..start         : skip 2
@@ -218,26 +179,15 @@ w: {
         ..waitflag      : skip 4
     }
     
-    .msgbuffer  : skip $800
+    .msgbuffer  : skip $804
     
-    .savedata: {
-        ..room              :   skip 2
-    }
-    
-    print "work ram end:   ", pc
-    
-    org $7e2000
-    .indirecthdmatable      :   skip $1e0       ;there is some padding here that can maybe be trimmed
-    .indirecthdmatable2     :   skip $1e0
-    
-    org $7e5000
     .cgrambuffer            :   skip !k_cgrambuffersize
     
+    print "work ram end:   ", pc
     
 }
 
 org $7f0000
-
 
 ;decompressionbuffer overlaps level data:
 ;decompress graphics here, upload to vram, then decompress level data here

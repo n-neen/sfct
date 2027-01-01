@@ -331,7 +331,8 @@ str: {
         db "'i have simply chosen the form", !msg_newline
         db "most pleasing to you', she", !msg_newline
         db "says, a smirk starting to grow", !msg_newline
-        db "a bit more with every word", !msg_newline
+        db "a bit more with every word.", !msg_newline
+        db "'a giant woman made of blood!'", !msg_newline
         
         ;result area
         ..result_witch:
@@ -368,9 +369,20 @@ str: {
             db !msg_jump : dw ..end
         
         ..result_insist:
-            db "'hmmmmmmm'", !msg_newline
-            dw "", !msg_newline
-            dw "", !msg_newline
+            db "'hmmmmmmm...", !msg_newline
+            db "luckily, i can read your mind", !msg_newline
+            db "and i know you are being sin-", !msg_newline
+            db "cere'. she produces a knife", !msg_newline
+            db "and carves a chunk of her left", !msg_newline
+            db "breast off and hands it to", !msg_newline
+            db "you.", !msg_newline
+            db !msg_waitforscroll
+            db "you can use this to speak with", !msg_newline
+            db "the dragon.", !msg_newline
+            db "obtained VISCERA", !msg_newline
+            db !msg_add_item : dw inv_viscera
+            db "hmmmmmmmmmmmmm indeed!", !msg_newline
+            db !msg_set_event, $00
             db !msg_jump : dw ..end
         
         ..result_lie:

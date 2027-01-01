@@ -46,9 +46,11 @@ inv: {
             lda $0000,x
             and #$00ff
             beq ..end
+            
             sec
-            sbc #$0020
-            ora #$2100          ;add bits for tilemap, dunno what yet
+            sbc #$0020          ;align to ascii
+            
+            ora #$2100          ;priority bit and second page bit
             sta w_inv_buffer,y
             inx
             iny
@@ -79,14 +81,27 @@ inv: {
     
     .viscera: {
         ;limit 8 chars
-        db "VISCERA ", $00  ;terminator is 0
+        db "VISCERA ", $00  ;name string
+        dw $0000            ;some kinda data
+    }
+    
+    .bloodbag: {
+        ;limit 8 chars
+        db "BLOODBAG", $00  ;name string
         dw $0000            ;some kinda data
     }
     
     .hat: {
         ;limit 8 chars
-        db "HAT     ", $00  ;terminator is 0
+        db "HAT     ", $00  ;name string
         dw $0000            ;some kinda data
     }
+    
+    .key: {
+        ;limit 8 chars
+        db "KEY     ", $00  ;name string
+        dw $0000            ;some kinda data
+    }
+    
     
 }

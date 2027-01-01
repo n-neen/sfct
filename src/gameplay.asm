@@ -28,6 +28,30 @@ gameplay: {
     rtl
 }
 
+set_event: {
+    ;each scene gets 8 event bits
+    ;probably a lot but it's a very lazy way or writing this so
+    
+    ;A = event bit index
+    
+    tay
+    lda #$0000
+    sec
+    
+    -
+    rol
+    dey
+    bpl -
+    sta d_4
+    
+    ldx w_scene_index
+    lda w_scene_event_array,x
+    ora d_4
+    sta w_scene_event_array,x
+    
+    rts
+}
+
 show_descript: {
     ;maybe don't want to repeatedly show the long-winded
     ;descriptos of the scenes as the player will get impatient

@@ -124,6 +124,10 @@ load_scene: {
     sta w_scene_ptr
     tax
     
+    lda.l (bank(scenedef)<<16)+2,x
+    and #$00ff
+    sta w_scene_index
+    
     lda.l (bank(scenedef)<<16)+5,x
     sta w_scene_exits
     
@@ -132,6 +136,8 @@ load_scene: {
     
     lda.l (bank(scenedef)<<16)+9,x
     sta w_scene_speech
+    
+    
     
     jsr init_gameplay_vars
     

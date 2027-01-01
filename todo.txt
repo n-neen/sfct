@@ -22,6 +22,8 @@ unused graphics sheets:
     agony
     mountains
     
+ADD inventory item-granting command for string scripts
+    
 make help menu appear when game is first started?
 
 BUG in msg_waitforscroll

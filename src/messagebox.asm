@@ -125,6 +125,96 @@ msg: {
         dw msg_changescene          ;6
         dw msg_choice               ;7
         dw msg_jump                 ;8
+        dw msg_add_item             ;9
+        dw msg_set_event            ;a
+        dw msg_check_event          ;b
+        
+    .check_event: {
+        ;x   = command index*2
+        ;y   = source text index
+        ;a   = command index
+        ;p_8 = tilemap index (for x when we leave)
+        ;d_2 = scratch
+        
+        phx
+        phy
+        
+        iny
+        lda [p_0],y
+        ;A low  = scene index
+        ;A high = event bit index
+        
+        pha
+        and #$00ff
+        tax         ;x = scene index
+        
+        pla
+        sta d_2
+        
+        lda w_scene_event_array,x
+        bit d_2
+        
+        ;then do something
+        
+        ply
+        plx
+        
+        iny
+        iny
+        
+        rts
+    }
+        
+        
+    .set_event: {
+        ;x   = command index*2
+        ;y   = source text index
+        ;a   = command index
+        ;p_8 = tilemap index (for x when we leave)
+        
+        phx
+        phy
+        
+        iny
+        lda [p_0],y
+        and #$0007
+        
+        jsr set_event
+        
+        ply
+        plx
+        
+        iny
+        
+        rts
+    }
+        
+    
+    .add_item: {
+        ;x   = command index*2
+        ;y   = source text index
+        ;a   = command index
+        ;p_8 = tilemap index (for x when we leave)
+        phx
+        phy
+        
+        iny         ;go past opcode
+        lda [p_0],y ;
+        
+        tax         ;pointer to item
+        ldy #$0000
+        jsr inv_add
+        
+        
+        ply
+        plx
+        
+        iny
+        iny
+        
+        rts
+    }
+    
     
     .jump: {
         ;x   = command index*2

@@ -101,14 +101,17 @@
 ;================================ messagebox
 
 ;msg commands to be used in strings
-!msg_newline                = $01       ;used in messagebox.asm
-!msg_waitforscroll          = $02       ;used in messagebox.asm
-!msg_reset_scrolls          = $03       ;used in messagebox.asm
-!msg_waitforbutton          = $04       ;used in messagebox.asm
-!msg_clear_cursor_action    = $05       ;used in messagebox.asm
+!msg_newline                = $01
+!msg_waitforscroll          = $02
+!msg_reset_scrolls          = $03
+!msg_waitforbutton          = $04
+!msg_clear_cursor_action    = $05
 !msg_changescene            = $06
 !msg_choice                 = $07
-!msg_jump                    = $08
+!msg_jump                   = $08
+!msg_add_item               = $09
+!msg_set_event              = $0a
+!msg_check_event            = $0b
 
 !msg_end                    = $00       ;and in strings.asm
 !msg_scroll_entry_length    = $03       ;in stings.asm

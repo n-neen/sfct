@@ -9,7 +9,7 @@ scenedef: {
     
     .castle:
         dw data_castle_gfx          ;0  ;ptr to graphics sheet
-        db $00                      ;2  ;flags
+        db $00                      ;2  ;scene index (for event array indexing)
         dw objlist_castle           ;3  ;ptr to interactible object list
         dw scenedef_castle_exits    ;5  ;list of exits, below
         dw str_castle               ;7  ;overall description of scene
@@ -26,7 +26,7 @@ scenedef: {
         
     .dragon:
         dw data_dragon_gfx          ;0  ;ptr to graphics sheet
-        db $00                      ;2  ;flags
+        db $01                      ;2  ;scene index (for event array indexing)
         dw objlist_castle           ;3  ;ptr to interactible object list
         dw scenedef_dragon_exits    ;5  ;list of exits, below
         dw str_dragon               ;7  ;overall description of scene
@@ -41,7 +41,7 @@ scenedef: {
     
     .tree:
         dw data_tree_gfx            ;ptr to graphics sheet
-        db $02                      ;($f0) flags, ($0f) number of exits
+        db $03                      ;scene index (for event array indexing)
         dw objlist_tree             ;ptr to interactible object list
         dw scenedef_tree_exits
         dw str_tree
@@ -55,7 +55,7 @@ scenedef: {
         
     .treewitch:
         dw data_treewitch_gfx       ;ptr to graphics sheet
-        db $02                      ;($f0) flags, ($0f) number of exits
+        db $04                      ;scene index (for event array indexing)
         dw objlist_tree             ;ptr to interactible object list
         dw scenedef_treewitch_exits
         dw str_treewitch
@@ -70,7 +70,7 @@ scenedef: {
         
     .ooze:
         dw data_ooze_gfx            ;ptr to graphics sheet
-        db $00                      ;flags
+        db $05                      ;scene index (for event array indexing)
         dw objlist_castle           ;ptr to interactible object list
         dw scenedef_ooze_exits
         dw str_ooze
@@ -86,7 +86,7 @@ scenedef: {
         
     .elated:
         dw data_elated_gfx          ;ptr to graphics sheet
-        db $00                      ;flags
+        db $06                      ;scene index (for event array indexing)
         dw objlist_castle           ;ptr to interactible object list
         dw scenedef_elated_exits
         dw str_elated
@@ -102,7 +102,7 @@ scenedef: {
         
     .island:
         dw data_island_gfx          ;ptr to graphics sheet
-        db $00                      ;flags
+        db $07                      ;scene index (for event array indexing)
         dw objlist_castle           ;ptr to interactible object list
         dw scenedef_island_exits
         dw str_island
@@ -117,7 +117,7 @@ scenedef: {
         
     .jumpscare:
         dw data_jumpscare_gfx       ;ptr to graphics sheet
-        db $00                      ;flags
+        db $08                      ;scene index (for event array indexing)
         dw objlist_castle           ;ptr to interactible object list
         dw scenedef_jumpscare_exits
         dw str_jumpscare
@@ -132,7 +132,7 @@ scenedef: {
         
     .sisters:
         dw data_sisters_gfx         ;ptr to graphics sheet
-        db $02                      ;($f0) flags, ($0f) number of exits
+        db $09                      ;scene index (for event array indexing)
         dw objlist_tree             ;ptr to interactible object list
         dw scenedef_sisters_exits   ;
         dw str_sisters              ;
